@@ -254,3 +254,40 @@ h1 { font-family: "Manrope", sans-serif; font-size: clamp(27px, 2.8vw, 38px); fo
 @media (max-width: 1050px) { .story-panel { padding-inline: 30px; } .setup-panel { padding-inline: 32px; } .step-line { width: 20px; } .choices { gap: 12px; } .choice { padding-inline: 15px; } .story-content h2 { font-size: 34px; } }
 @media (max-width: 760px) { .onboarding-shell { grid-template-columns: 1fr; } .story-panel { padding: 22px 25px; } .brand { font-size: 24px; } .brand-mark { width: 34px; height: 34px; font-size: 26px; } .story-content, .story-bottom { display: none; } .setup-panel { padding: 24px; } .topbar > span { font-size: 8px; } .setup-main { margin-top: 35px; } .stepper { margin-bottom: 38px; } .step { gap: 6px; } .step p { font-size: 10px; } .step-line { margin-inline: 8px; flex: 1; } h1 { font-size: 31px; } .choices { margin-top: 25px; } .choice { padding: 20px 14px 16px; } .choice strong { font-size: 12px; } .choice-description { font-size: 10px; } .choice-tag { font-size: 9px; } .choice-check, .choice-lock { inset-inline-end: 15px; } .continue-row > span { max-width: 140px; line-height: 1.6; } .setup-footer { padding-top: 45px; } .setup-footer > span { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Company details share the welcome page's visual language. */
+.company-page .setup-main { margin-top: 48px; }
+.company-page .stepper { margin-bottom: 36px; }
+.step.completed { color: var(--primary); }
+.step.completed > span { background: var(--soft-green); color: var(--primary); border-color: var(--soft-green); }
+.company-title-row { display: flex; justify-content: space-between; align-items: center; }
+.preview-badge { font-size: 9px; letter-spacing: 1.2px; color: var(--muted-foreground); }
+.company-content .section-label { margin-top: 21px; }
+.company-content h1 { margin-bottom: 10px; }
+.company-content .intro { font-size: 13px; }
+.form-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 29px 0 18px; }
+.form-section-heading > span { font-size: 9px; font-weight: 700; letter-spacing: 1.4px; color: var(--primary); }
+.form-section-heading small { font-size: 9px; color: var(--muted-foreground); }
+.accounting-heading { border-top: 1px solid var(--border); padding-top: 25px; margin-top: 24px; }
+.company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
+.company-field { min-width: 0; }
+.company-field label { display: flex; gap: 4px; align-items: baseline; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+.company-field label > span { color: var(--primary); }
+.company-field label small { font-size: 9px; font-weight: 400; color: var(--muted-foreground); margin-inline-start: auto; }
+.company-input { width: 100%; min-width: 0; height: 43px; padding: 11px 12px; font-family: inherit; font-size: 12px; line-height: 1.4; border: 1px solid var(--border); background: var(--card); border-radius: 7px; box-shadow: 0 2px 3px color-mix(in oklch, var(--foreground) 2%, transparent); color: var(--foreground); transition: border-color .15s, box-shadow .15s; }
+.company-input:hover { border-color: var(--illustration); }
+.company-input:focus, .company-input[data-state="open"] { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--soft-green); }
+.company-input::placeholder { color: var(--muted-foreground); opacity: .75; }
+.company-field > p { font-size: 9px; color: var(--muted-foreground); line-height: 1.6; margin: 6px 0 0; }
+.currency-note { display: flex; align-items: center; gap: 5px; }
+.company-hint { display: flex; align-items: center; gap: 9px; padding: 12px 14px; border-radius: 8px; background: var(--soft-green); color: var(--muted-foreground); font-size: 10px; line-height: 1.6; margin-top: 22px; }
+.company-hint svg { flex-shrink: 0; color: var(--primary); }
+.company-content .continue-row { margin-top: 25px; padding-top: 22px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground); text-decoration: none; }
+.back-link:hover { color: var(--primary); }
+.design-preview-note { font-size: 9px; color: var(--muted-foreground); text-align: end; margin-top: 10px; }
+.company-page .reassurance { display: none; }
+.company-page .setup-footer { padding-top: 35px; }
+.form-error { color: var(--destructive); font-size: 12px; margin-top: 16px; }
+[dir="rtl"] .back-link svg { transform: rotate(180deg); }
+@media (max-width: 760px) { .company-page .setup-main { margin-top: 30px; } .company-grid { grid-template-columns: 1fr; gap: 20px; } .company-content h1 { font-size: 29px; } .company-field label { font-size: 12px; } .company-field label small, .company-field > p { font-size: 10px; } .company-input { height: 46px; font-size: 14px; } .company-page .stepper { margin-bottom: 30px; } }
