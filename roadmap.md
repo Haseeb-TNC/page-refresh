@@ -1,4 +1,4 @@
 # Current work
-- [x] Match the company details page to the welcome design.
-- [x] Connect welcome Continue and company Back navigation.
-- [x] Check the form, languages, and desktop/mobile layouts.
+- [x] Redesign business finance and operations questions to match the setup pages.
+- [x] Connect company Next and business Back navigation.
+- [ ] Check question choices, preview notices, English/Arabic, and desktop/phone layouts.

@@ -4,8 +4,9 @@ import { ArrowRight, Building2, Check, ChevronRight, CircleHelp, CloudUpload, Gl
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 import { CompanyDetails } from "@/components/company-details";
+import { BusinessDetails } from "@/components/business-details";
 
-export function OnboardingPage({ company = false }: { company?: boolean }) {
+export function OnboardingPage({ company = false, business = false }: { company?: boolean; business?: boolean }) {
   const [arabic, setArabic] = useState(false);
   const [dialog, setDialog] = useState<"help" | "continue" | null>(null);
   const [ready, setReady] = useState(false);
@@ -14,7 +15,7 @@ export function OnboardingPage({ company = false }: { company?: boolean }) {
   const t = (en: string, ar: string) => arabic ? ar : en;
 
   return (
-    <div className={company ? "onboarding-shell company-page" : "onboarding-shell"} dir={arabic ? "rtl" : "ltr"}>
+    <div className={business ? "onboarding-shell company-page business-page" : company ? "onboarding-shell company-page" : "onboarding-shell"} dir={arabic ? "rtl" : "ltr"}>
       <aside className="story-panel">
         <a className="brand" href="/" aria-label="Haseeb home"><span className="brand-mark">h<span>.</span></span><span>haseeb<span className="brand-dot">.</span></span></a>
         <div className="story-content">
@@ -42,11 +43,11 @@ export function OnboardingPage({ company = false }: { company?: boolean }) {
         <header className="topbar"><span>{t("LET’S GET YOU STARTED", "لنبدأ معاً")}</span><button className="help-button" onClick={() => setDialog("help")}><CircleHelp size={17} />{t("Need a hand?", "تحتاج مساعدة؟")}</button></header>
         <main className="setup-main">
           <nav className="stepper" aria-label={t("Setup progress", "تقدم الإعداد")}>
-            <div className={company ? "step completed" : "step active"} aria-current={company ? undefined : "step"}><span>{company ? <Check size={13} /> : "1"}</span><p>{t("Welcome", "مرحباً")}</p></div><div className="step-line" />
-            <div className={company ? "step active" : "step"} aria-current={company ? "step" : undefined}><span>2</span><p>{t("Company details", "تفاصيل الشركة")}</p></div><div className="step-line" />
-            <div className="step"><span>3</span><p>{t("Preferences", "التفضيلات")}</p></div>
+            <div className={company || business ? "step completed" : "step active"} aria-current={company || business ? undefined : "step"}><span>{company || business ? <Check size={13} /> : "1"}</span><p>{t("Welcome", "مرحباً")}</p></div><div className="step-line" />
+            <div className={business ? "step completed" : company ? "step active" : "step"} aria-current={company ? "step" : undefined}><span>{business ? <Check size={13} /> : "2"}</span><p>{t("Company details", "تفاصيل الشركة")}</p></div><div className="step-line" />
+            <div className={business ? "step active" : "step"} aria-current={business ? "step" : undefined}><span>3</span><p>{t("Business", "الأعمال")}</p></div>
           </nav>
-          {company ? <CompanyDetails arabic={arabic} onPreview={() => setDialog("continue")} /> : <section className="welcome-content">
+          {business ? <BusinessDetails arabic={arabic} /> : company ? <CompanyDetails arabic={arabic} onPreview={() => navigate({ to: "/business" })} /> : <section className="welcome-content">
             <div className="welcome-symbol"><Sparkles size={25} strokeWidth={1.6} /></div>
             <div className="section-label">{t("YOUR NEXT CHAPTER", "فصلك القادم")}</div>
             <h1>{t("Welcome to Haseeb", "مرحباً بك في حسيب")}<span className="heading-dot">.</span></h1>
@@ -66,7 +67,7 @@ export function OnboardingPage({ company = false }: { company?: boolean }) {
         </main>
         <footer className="setup-footer"><div className="language-switch"><Globe2 size={15} /><button aria-pressed={!arabic} onClick={() => setArabic(false)}>English</button><span>/</span><button aria-pressed={arabic} onClick={() => setArabic(true)}>العربية</button></div><span>{t("Made for your next chapter", "صُنع لفصلك القادم")}<span className="footer-dot">✦</span></span></footer>
       </div>
-      <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null); }}><DialogContent className="rounded-2xl" dir={arabic ? "rtl" : "ltr"}><div className="welcome-symbol"><Building2 size={25} /></div><DialogTitle>{dialog === "help" ? t("A simple start to your accounting", "بداية بسيطة لمحاسبتك") : t("Company details look good", "تفاصيل الشركة جاهزة")}</DialogTitle><DialogDescription>{dialog === "help" ? company ? t("Add your company name and registration date, then check your accounting defaults. Legal name and commercial registration number are optional. This preview does not save your details.", "أضف اسم شركتك وتاريخ تسجيلها، ثم تحقق من إعدادات المحاسبة. الاسم القانوني ورقم السجل التجاري اختياريان. لا تحفظ هذه المعاينة تفاصيلك.") : t("Your workspace is set to Brand new company. Because accounting data has already been added, switching to an import is unavailable. Continue to move on to company details.", "تم تعيين مساحة عملك كشركة جديدة. لا يمكنك التبديل للاستيراد بعد إضافة البيانات المحاسبية. تابع للانتقال إلى تفاصيل الشركة.") : t("This is a design preview, so your details have not been saved. The next setup step still needs to be connected to your existing Haseeb flow.", "هذه معاينة للتصميم، لذا لم يتم حفظ تفاصيلك. يجب ربط الخطوة التالية بإعداد حسيب الحالي.")}</DialogDescription><button className="continue-button justify-center" onClick={() => setDialog(null)}>{company ? t("Back to company details", "العودة إلى تفاصيل الشركة") : t("Back to welcome", "العودة إلى الترحيب")}<ChevronRight size={16} /></button></DialogContent></Dialog>
+      <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null); }}><DialogContent className="rounded-2xl" dir={arabic ? "rtl" : "ltr"}><div className="welcome-symbol"><Building2 size={25} /></div><DialogTitle>{dialog === "help" ? t("A simple start to your accounting", "بداية بسيطة لمحاسبتك") : t("Company details look good", "تفاصيل الشركة جاهزة")}</DialogTitle><DialogDescription>{dialog === "help" ? business ? t("Answer a few questions about your finances and operations. Only Islamic financing is required; choose Not sure if you’re unsure. This preview does not save your answers.", "أجب عن بعض الأسئلة حول التمويل والعمليات. سؤال التمويل الإسلامي فقط مطلوب؛ اختر غير متأكد إذا لم تكن متأكداً. لا تحفظ هذه المعاينة إجاباتك.") : company ? t("Add your company name and registration date, then check your accounting defaults. Legal name and commercial registration number are optional. This preview does not save your details.", "أضف اسم شركتك وتاريخ تسجيلها، ثم تحقق من إعدادات المحاسبة. الاسم القانوني ورقم السجل التجاري اختياريان. لا تحفظ هذه المعاينة تفاصيلك.") : t("Your workspace is set to Brand new company. Because accounting data has already been added, switching to an import is unavailable. Continue to move on to company details.", "تم تعيين مساحة عملك كشركة جديدة. لا يمكنك التبديل للاستيراد بعد إضافة البيانات المحاسبية. تابع للانتقال إلى تفاصيل الشركة.") : t("This is a design preview, so your details have not been saved. The next setup step still needs to be connected to your existing Haseeb flow.", "هذه معاينة للتصميم، لذا لم يتم حفظ تفاصيلك. يجب ربط الخطوة التالية بإعداد حسيب الحالي.")}</DialogDescription><button className="continue-button justify-center" onClick={() => setDialog(null)}>{business ? t("Back to business details", "العودة إلى تفاصيل الأعمال") : company ? t("Back to company details", "العودة إلى تفاصيل الشركة") : t("Back to welcome", "العودة إلى الترحيب")}<ChevronRight size={16} /></button></DialogContent></Dialog>
     </div>
   );
 }
