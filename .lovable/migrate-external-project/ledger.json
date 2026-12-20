@@ -1,0 +1,23 @@
+[
+  {
+    "capability": "connected setup pages and chart review",
+    "source": "github:Haseeb-TNC/page-refresh-studio@dfaeecf",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema, records, auth, storage, providers, public endpoints, callbacks, webhooks, schedules, secrets, cutover",
+    "source": "inspected source has presentation-only client state and sample accounts",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "real onboarding remains outside this design request"
+  },
+  {
+    "capability": "verification",
+    "source": "automatic checks, existing tests and browser",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  }
+]

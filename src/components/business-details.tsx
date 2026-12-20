@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, CarFront, Coins, FileText, Info, Moon, Package, Users } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -14,7 +14,8 @@ export function BusinessDetails({ arabic }: { arabic: boolean }) {
   const t = (en: string, ar: string) => arabic ? ar : en;
   const [legal, setLegal] = useState("");
   const [notice, setNotice] = useState<"next" | "later" | null>(null);
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setNotice("next"); };
+  const navigate = useNavigate();
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); navigate({ to: "/accountant" }); };
   return <section className="company-content business-content">
     <div className="company-title-row"><div className="welcome-symbol"><BriefcaseBusiness size={25} strokeWidth={1.6} /></div><button className="setup-later" onClick={() => setNotice("later")}>{t("I’ll set up later", "سأكمل الإعداد لاحقاً")}</button></div>
     <div className="section-label">{t("A LITTLE ABOUT YOU", "قليلاً عن أعمالك")}</div>
