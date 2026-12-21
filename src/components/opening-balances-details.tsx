@@ -145,6 +145,7 @@ export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
         </div>
       </div>}
 
+      <div className="sd-opening-link"><Link to="/customers-suppliers" className="sd-secondary">{t("Add customers and suppliers manually", "إضافة العملاء والموردين يدوياً")}<ArrowLeft size={14} /></Link></div>
       <div className="continue-row ob-actions-row">
         <Link to="/review-chart" className="back-link"><ArrowLeft size={15} />{t("Back", "رجوع")}</Link>
         <div className="ob-actions">

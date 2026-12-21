@@ -1,5 +1,5 @@
 # Current work
-- [x] Read the repository and bring over its connected chart review pages.
-- [x] Finish compact screen fit and accessible tab controls.
-- [x] Check editing, removing, required accounts, navigation, English/Arabic and phone layout.
-- [x] Read automatic checks, run tests and save work to project history.
+- [ ] Redesign customers and suppliers with manual entry and reconciliation.
+- [ ] Add opening stock upload and item matching preview.
+- [ ] Connect setup navigation and check desktop, phone, Arabic, and editing.
+- [ ] Run checks and save changes to project history.
